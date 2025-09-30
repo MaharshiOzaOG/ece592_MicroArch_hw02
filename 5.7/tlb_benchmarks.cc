@@ -1,3 +1,7 @@
+//Compile:- g++ -O0 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o tlb_benchmarks tlb_benchmarks.cc
+//Run:-    ./tlb_benchmarks
+//Output:- 2 csv files named (tlb_capacity.csv) and (tlb_associativity.csv)
+
 #include <iostream>
 #include <fstream>
 #include <vector>
