@@ -1,0 +1,6 @@
+Operation,Metric,Value
+vpmulld,CPI (cycles/op),4.504488
+vpmulld,IPC (ops/cycle),0.222001
+vpmulld,Latency (cycles/op),22.620948
+Loop,Total Loop Overhead Cycles,9022936
+Loop,Avg Loop Overhead (cycles/op),9.022936
