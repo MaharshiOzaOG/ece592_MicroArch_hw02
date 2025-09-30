@@ -1,34 +1,3 @@
-# import pandas as pd
-# import matplotlib.pyplot as plt
-
-# # Load the data
-# df = pd.read_csv('tlb_capacity.csv')
-
-# # Filter out rows where avg_cycles_per_access > 800
-# df_filtered = df[df['avg_cycles_per_access'] <= 800]
-
-# # Extract x and y values
-# capacity_pages = df_filtered['capacity_test_pages']
-# avg_cycles = df_filtered['avg_cycles_per_access']
-
-# # Plotting
-# plt.figure(figsize=(10, 6))
-# plt.plot(capacity_pages, avg_cycles, marker='o', linestyle='-', color='blue', label='TLB Benchmark')
-
-# plt.xscale('log', base=2)
-# plt.xlabel('Number of Pages (log scale)')
-# plt.ylabel('Average Cycles per Access')
-# plt.title('TLB Benchmark: Avg Cycles vs Pages (Filtered = 800 cycles)')
-# plt.grid(True, which="both", linestyle='--', linewidth=0.5)
-# plt.legend()
-# plt.tight_layout()
-
-# # Save plot
-# plt.savefig('tlb_capacity.png', dpi=300)
-
-# # Show plot
-# plt.show()
-
 
 import pandas as pd
 import matplotlib.pyplot as plt
