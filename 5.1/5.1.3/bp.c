@@ -1,5 +1,5 @@
 // bp
-// gcc -O2 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o branch_pred_csv branch_pred_csv.c
+// gcc -O0 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o branch_pred_csv branch_pred_csv.c
 // ./branch_pred_csv
 
 #define _GNU_SOURCE

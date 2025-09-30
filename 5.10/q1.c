@@ -1,3 +1,5 @@
+// gcc -O2 -lpthread -o q1 q1.c
+
 #define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>

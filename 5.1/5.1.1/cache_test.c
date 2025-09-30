@@ -1,8 +1,8 @@
 // cache_warmup_log.c
 
-// compile: gcc -O2 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o cache_warmup_log cache_warmup_log.c
+// compile: gcc -O2 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o cache_test cache_test.c
 // run: # pin to CPU 2 inside program (argument), 100000 iterations, save CSV
-//      ./cache_warmup_log 100 2 warmup.csv
+//      ./q1 100 2 cache_test.csv
 
 
 #define _GNU_SOURCE

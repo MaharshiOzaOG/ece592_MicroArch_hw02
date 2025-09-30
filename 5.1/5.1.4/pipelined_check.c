@@ -1,6 +1,6 @@
 // pipeline check
-// compile: gcc -O2 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o pipeline_check_csv pipeline_check_csv.c
-// run: ./pipeline_check_csv
+// compile: gcc -O0 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o pipelined_check pipelined_check.c
+// run: ./pipelined_check
 
 #define _GNU_SOURCE
 #include <stdio.h>

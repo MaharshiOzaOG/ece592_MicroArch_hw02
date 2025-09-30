@@ -1,37 +1,24 @@
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.linear_model import LinearRegression
 
-# ---- MODIFY THIS IF YOUR FILENAME IS DIFFERENT ----
-csv_file = "pipeline_results.csv"   # e.g., output of your pipeline_check_csv.c
-
-# Read the CSV
-df = pd.read_csv(csv_file)
-
-# Assuming the CSV has these column names:
-# chain_length, avg_cycles, min_cycles, max_cycles
-x = df['chain_length'].values
-y = df['avg_cycles'].values
-
-# Fit a 1st-degree polynomial (line): y = m*x + b
-coeffs = np.polyfit(x, y, deg=1)
-m, b = coeffs
-
-# Create line for plotting
-x_line = np.linspace(min(x), max(x), 200)
-y_line = m * x_line + b
-
-# Plot the data points
-plt.figure(figsize=(8, 5))
-plt.scatter(x, y, label="Measured Avg Cycles", marker='o')
-
-# Plot the fitted line
-plt.plot(x_line, y_line, label=f"Fit: y = {m:.2f}x + {b:.2f}", linestyle='--')
-
-plt.title("Pipeline Dependency vs Cycles")
-plt.xlabel("Chain Length (Dependent Ops)")
-plt.ylabel("Average Cycles")
+df = pd.read_csv("pipeline_depth.csv")
+x = df['chain_length'].values.reshape(-1,1)
+y = df['cycles_per_iter'].values
+# fit linear
+lr = LinearRegression().fit(x,y)
+slope = lr.coef_[0]
+intercept = lr.intercept_
+plt.figure()
+plt.plot(df['chain_length'], y, 'o', label='data')
+plt.plot(df['chain_length'], lr.predict(x), '-', label=f'fit: y={slope:.3f}x+{intercept:.3f}')
+plt.xlabel('Dependent chain length')
+plt.ylabel('Cycles per run (avg)')
+plt.title('Dependent chain latency')
 plt.legend()
 plt.grid(True)
-plt.tight_layout()
+plt.savefig('pipeline_depth_fit.png', dpi=200)
 plt.show()
+print("Estimated per-inst latency (cycles) =", slope)
+print("Intercept (pipeline fill + overhead) =", intercept)
