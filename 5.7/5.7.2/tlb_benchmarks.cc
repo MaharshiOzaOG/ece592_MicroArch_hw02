@@ -28,6 +28,8 @@ void pin_to_core(int core_id) {
 
 // Benchmark for overall TLB Capacity (random access)
 void run_capacity_benchmark(long page_size, const std::vector<int>& pages_to_test, std::ofstream& output_file) {
+
+
     int mmap_flags = MAP_PRIVATE | MAP_ANONYMOUS;
     if (page_size > sysconf(_SC_PAGESIZE)) {
         mmap_flags |= MAP_HUGETLB;
@@ -40,6 +42,8 @@ void run_capacity_benchmark(long page_size, const std::vector<int>& pages_to_tes
         std::cerr << "mmap failed for capacity test with page size " << page_size << std::endl;
         return;
     }
+
+
     printf("Capacity test buffer allocated: %.2f KiB\n", (double)buffer_size / (1024));
     const long TRAVERSALS = 1000;
     const int NUM_RUNS_FOR_AVERAGE = 5;
@@ -52,8 +56,12 @@ void run_capacity_benchmark(long page_size, const std::vector<int>& pages_to_tes
             std::random_device rd;
             std::mt19937 g(rd());
             std::shuffle(indices.begin(), indices.end(), g);
+
+            //Setting a loop
             for (int i = 0; i < num_pages - 1; ++i) { *(void**)&buffer[indices[i] * page_size] = (void*)&buffer[indices[i+1] * page_size]; }
             *(void**)&buffer[indices[num_pages - 1] * page_size] = (void*)&buffer[indices[0] * page_size];
+
+
             void** p = (void**)buffer;
             for (long i = 0; i < num_pages; ++i) { p = (void**)*p; }
             uint64_t start_tsc = rdtsc();
