@@ -3,10 +3,10 @@
 // Outputs: superscalar_fetch.csv  (k, instructions_executed, cycles, ipc)
 //
 // Compile:
-// gcc -O2 -std=gnu11 -march=native -fno-tree-vectorize -fno-unroll-loops -o superscalar_fetch superscalar_fetch.c
+// gcc -O0 -std=gnu11 -march=native -o q1 q1.c
 //
 // Run:
-// ./superscalar_fetch
+// ./q1
 
 #define _GNU_SOURCE
 #include <stdio.h>

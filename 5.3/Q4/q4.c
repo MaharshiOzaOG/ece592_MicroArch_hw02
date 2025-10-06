@@ -10,8 +10,8 @@
 #define ITERATIONS 1000
 #define TARGET_LINE_BYTES 64
 
-#define LLC_BYTES (4*1024*1024)   // 4 MB
-#define L1_SIZE    (4*1024)       // 4 KB
+#define LLC_BYTES (4*1024*1024)   // 30MB & 52MB
+#define L1_SIZE    (32*1024)       // 32KB & 48KB;
 #define FILL_EXTRA (512*1024)     // extra 512 KB for eviction
 
 void pin_to_cpu(int cpu){

@@ -7,7 +7,7 @@
 // - compile with AMX INT8 enabled: -mamx-int8
 //
 // Compile example:
-// gcc -O0 -mavx512f -mamx-int8 -mamx-tile -fno-tree-vectorize -fno-unroll-loops -march=native -std=gnu11 q1.c -o q1 -lm
+// gcc -O0 -mavx512f -mamx-int8 -mamx-tile -march=native -std=gnu11 q1.c -o q1 -lm
 //
 // Run:
 // ./q1

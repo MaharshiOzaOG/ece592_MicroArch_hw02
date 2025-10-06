@@ -1,5 +1,5 @@
 // pipeline check
-// compile: gcc -O0 -fno-tree-vectorize -fno-unroll-loops -march=x86-64 -o pipelined_check pipelined_check.c
+// compile: gcc -O0 -march=native -o pipelined_check pipelined_check.c
 // run: ./pipelined_check
 
 #define _GNU_SOURCE

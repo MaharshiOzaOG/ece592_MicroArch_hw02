@@ -3,11 +3,10 @@
 // Outputs CSV: amx_bf16_zero_skip.csv
 //
 // Compile example:
-// gcc -O2 -std=gnu11 -march=native -mamx-bf16 -fno-tree-vectorize -fno-unroll-loops \
-//     -o amx_bf16_zero_skip amx_bf16_zero_skip.c -lm
+// gcc -O0 -std=gnu11 -march=native -mamx-bf16 -o q2 q2.c -lm
 //
 // Run:
-// ./amx_bf16_zero_skip
+// ./q2
 //
 // Notes:
 // - Relies on helper header functions: set_tiledata_use(), init_amx_all_tiles_max(), _tile_loadd, _tile_dpbf16ps, _tile_stored, _tile_zero

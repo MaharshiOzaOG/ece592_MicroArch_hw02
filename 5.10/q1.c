@@ -1,4 +1,4 @@
-// gcc -O2 -lpthread -o q1 q1.c
+// gcc -O2 -march=native -lpthread -o q1 q1.c
 
 #define _GNU_SOURCE
 #include <stdio.h>

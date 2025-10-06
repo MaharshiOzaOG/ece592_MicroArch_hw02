@@ -1,0 +1,4 @@
+Case,Latency
+L1_hit,79.20
+L1_miss(L2_hit),125.50
+L2_miss(LLC/DRAM),254.57

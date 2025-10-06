@@ -183,7 +183,7 @@ int main(){
     // Choose base positions:
     uint8_t* baseA = region + 0x1000; // 4KB into region
     uint8_t* baseB;                   // will be baseA + (1<<bit), if within region
-    for (int bit = 12; bit <= 26; ++bit) { // sweep bits 12..26 (~4KB..64MB span)
+    for (int bit = 4; bit <= 26; ++bit) { // sweep bits 12..26 (~4KB..64MB span)
         size_t delta = (size_t)1 << bit;
         if (delta + 0x2000 >= REGION_BYTES) break;
         baseB = region + 0x1000 + delta;

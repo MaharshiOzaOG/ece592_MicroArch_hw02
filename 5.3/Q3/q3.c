@@ -9,11 +9,13 @@
 #include <inttypes.h>
 
 #define ITERS 100000
-#define L1_SIZE   (8*1024)     // adjust per CPU if known
-#define L2_SIZE   (64*1024)    // adjust per CPU if known
+#define L1_SIZE   (48*1024)     // adjust per CPU if known
+#define L2_SIZE   (2*1024*1024)    // adjust per CPU if known
 #define BIG_SIZE  (4*1024*1024) // larger than L2/LLC
 #define CPU 2
 
+// SUNBIRD: 32KB, 256KB,30MB
+// ARTEMISIA: 48KB, 2MB,52MB
 
 void pin_to_cpu(int cpu){
     cpu_set_t s; 
