@@ -369,8 +369,8 @@ int main() {
     std::ofstream capacity_file("tlb_capacity.csv");
     capacity_file << "capacity_test_pages,page_size_bytes,avg_cycles_per_access" << std::endl;
     const std::vector<int> capacity_tests = {
-        2, 4, 8, 16, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024,
-        1536, 2048, 3072, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288
+        2, 4, 8, 16, 20, 24, 32, 36, 48, 55, 64, 96, 128, 192, 256, 384, 512, 768, 1024,
+        1536, 2048, 3072, 4096//,8192, 16384, 32768, 65536, 131072, 262144, 524288
     };
     run_capacity_benchmark(page_size, capacity_tests, capacity_file, eviction_buffer, eviction_size);
     capacity_file.close();
